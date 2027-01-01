@@ -27,6 +27,7 @@
 <header>
   <nav aria-label="Navigation">
     <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
     <a href="#features">Features</a>
     <a href="#themes">Themes</a>
     <a href="#plugins">Plugins</a>
@@ -115,14 +116,15 @@
             <tbody>
               <tr><td>Typst</td><td><code>.typ</code></td><td>Syntax, completions, outline, <code>typst watch</code></td></tr>
               <tr><td>TeX</td><td><code>.tex</code> <code>.ltx</code></td><td>Renderer choice, log diagnostics, SyncTeX</td></tr>
-              <tr><td>Roff</td><td><code>.roff</code> <code>.man</code> <code>.ms</code></td><td>Macro package choice, groff PDF, troff hooks</td></tr>
+              <tr><td>Roff</td><td><code>.roff</code> <code>.ms</code> <code>.me</code> <code>.mom</code></td><td>Macro package choice, groff PDF, troff hooks</td></tr>
+              <tr><td>Man</td><td><code>.man</code> <code>.1</code>&ndash;<code>.9</code></td><td>mandoc backend, HTML and terminal previews, live rebuild</td></tr>
               <tr><td>BibTeX</td><td><code>.bib</code></td><td>Bibliography syntax and entry outline</td></tr>
               <tr><td>AsciiDoc</td><td><code>.adoc</code> <code>.ad</code></td><td>Syntax, outline and PDF build</td></tr>
             </tbody>
           </table>
         </div>
         <figure>
-          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine plugin manager showing the Typst, TeX, Roff, BibTeX and AsciiDoc plugins">
+          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine plugin manager showing AsciiDoc, BibTeX and Man plugins">
           <figcaption>The plugin manager, with per-plugin settings, capability badges and trust controls.</figcaption>
         </figure>
       </div>
@@ -151,7 +153,7 @@ npm run tauri dev</code></pre>
           </thead>
           <tbody>
             <tr><td><a href="https://github.com/koine-editor/koine">koine</a></td><td>Desktop application: Tauri 2 shell, Rust backend and TypeScript UI</td></tr>
-            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>Official Typst, TeX, Roff, BibTeX and AsciiDoc plugins</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>Official Typst, TeX, Roff, Man, BibTeX and AsciiDoc plugins</td></tr>
             <tr><td><a href="https://github.com/koine-editor/koine-themes">koine-themes</a></td><td>Official interface and document themes, and the <code>.kns</code> specification</td></tr>
           </tbody>
         </table>

@@ -27,6 +27,7 @@
 <header>
   <nav aria-label="导航">
     <span class="languages"><a href="index.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
     <a href="#features">特性</a>
     <a href="#themes">主题</a>
     <a href="#plugins">插件</a>
@@ -115,14 +116,15 @@
             <tbody>
               <tr><td>Typst</td><td><code>.typ</code></td><td>语法、补全、大纲、<code>typst watch</code></td></tr>
               <tr><td>TeX</td><td><code>.tex</code> <code>.ltx</code></td><td>渲染器选择、日志诊断、SyncTeX</td></tr>
-              <tr><td>Roff</td><td><code>.roff</code> <code>.man</code> <code>.ms</code></td><td>宏包选择、groff PDF、troff 钩子</td></tr>
+              <tr><td>Roff</td><td><code>.roff</code> <code>.ms</code> <code>.me</code> <code>.mom</code></td><td>宏包选择、groff PDF、troff 钩子</td></tr>
+              <tr><td>Man</td><td><code>.man</code> <code>.1</code>&ndash;<code>.9</code></td><td>mandoc 后端、HTML 与终端预览、实时重建</td></tr>
               <tr><td>BibTeX</td><td><code>.bib</code></td><td>参考文献语法与条目大纲</td></tr>
               <tr><td>AsciiDoc</td><td><code>.adoc</code> <code>.ad</code></td><td>语法、大纲与 PDF 构建</td></tr>
             </tbody>
           </table>
         </div>
         <figure>
-          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine 插件管理器中显示 Typst、TeX、Roff、BibTeX 与 AsciiDoc 插件">
+          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine 插件管理器中显示 AsciiDoc、BibTeX 与 Man 插件">
           <figcaption>插件管理器，提供逐插件设置、能力标签与信任管理。</figcaption>
         </figure>
       </div>
@@ -151,7 +153,7 @@ npm run tauri dev</code></pre>
           </thead>
           <tbody>
             <tr><td><a href="https://github.com/koine-editor/koine">koine</a></td><td>桌面应用：Tauri 2 外壳、Rust 后端与 TypeScript 界面</td></tr>
-            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>官方 Typst、TeX、Roff、BibTeX 与 AsciiDoc 插件</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>官方 Typst、TeX、Roff、Man、BibTeX 与 AsciiDoc 插件</td></tr>
             <tr><td><a href="https://github.com/koine-editor/koine-themes">koine-themes</a></td><td>官方界面与文档主题，以及 <code>.kns</code> 格式规范</td></tr>
           </tbody>
         </table>

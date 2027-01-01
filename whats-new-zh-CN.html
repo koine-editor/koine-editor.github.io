@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最新功能 — Koine</title>
+<meta name="description" content="Koine 近期更新：mandoc man page 实时预览、可插拔 HTML 与终端预览、插件自带语法高亮、主题包和验证流程。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="whats-new.html">
+<link rel="alternate" hreflang="zh-CN" href="whats-new-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="whats-new.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="whats-new.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html" aria-current="page">最新功能</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">最新功能</p>
+    <h1>近期更新</h1>
+    <p class="page-lede">man page 实时预览、可插拔预览面板、插件自带语法高亮，以及可验证的发布流程。</p>
+  </div>
+  <div class="content whats-new">
+    <section class="details" id="man">
+      <h2>man page，实时预览</h2>
+      <p>新增的 <code>Man</code> 插件使用 <code>mandoc</code> 渲染 <code>.man</code> 与 <code>.1</code>&ndash;<code>.9</code> 文件。每次构建同时生成 HTML 页面与终端排版的页面，预览区为两者提供标签页。编辑源码时预览会实时重建，无需手动重新构建。</p>
+      <p>HTML 预览是禁用脚本的沙箱页面；终端预览会处理退格覆盖格式，并在等宽 CMU Typewriter 字体中渲染 ANSI 颜色与强调样式。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-man-html.png" width="1440" height="900" alt="使用 mandoc 渲染为 HTML 的 Koine man page 预览">
+          <figcaption>Man 插件：roff 源码旁的 mandoc HTML 预览，已开启实时重建。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-man-terminal.png" width="1440" height="900" alt="使用 mandoc 渲染为终端文本的 Koine man page 预览">
+          <figcaption>同一个 man page 的终端预览：退格覆盖的粗体与下划线、等宽 CMU Typewriter、支持 ANSI。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="previews">
+      <h2>不止 PDF 的预览</h2>
+      <p>预览面板现在可插拔。插件的构建钩子可以声明 PDF、HTML、终端或文本预览，并为每个输出指定产物与附加命令；只返回 <code>artifact</code> 的旧插件仍按 PDF 预览工作。</p>
+      <p>存在多个输出时，预览工具栏会出现标签页。页码、缩放、适应宽度、演示与 SyncTeX 等 PDF 专属控件在其他预览中自动隐藏。实时刷新会保持当前预览可见、保留滚动位置，并避免空白闪烁。</p>
+    </section>
+
+    <section class="details" id="plugins">
+      <h2>语言能力下放到插件</h2>
+      <p>语法高亮与补全触发符现在由插件声明：插件提供带规则的 <code>[syntax]</code> 表或真正的解析器模块，以及可选的补全触发符。核心不再按语言名分支，官方 Typst、TeX、Roff、BibTeX、AsciiDoc 与 Man 插件各自携带语法定义。</p>
+      <p>导入带签名的插件不再自动授予信任。未知签名者会保持未知状态，直到你在插件卡片或 Trust 页面中显式信任。</p>
+      <figure>
+        <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="显示 AsciiDoc、BibTeX 与 Man 插件的 Koine 插件管理器">
+        <figcaption>插件管理器中的新 Man 插件、能力标签与显式信任控制。</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" id="themes">
+      <h2>主题包</h2>
+      <p>界面主题与文档主题仍是相互独立的轴线。界面风格在外观设置中以 <code>.kns</code> 主题包导入，默认的 Carbon、Adwaita、macOS 与 Windows 11 主题各自提供字体与图标；使用“打开主题文件夹”即可原位编辑已安装主题。</p>
+      <figure>
+        <img src="assets/img/koine-settings.png" width="1440" height="900" alt="包含界面风格选项与主题包导入的 Koine 外观设置">
+        <figcaption>外观设置：选择 Carbon、Adwaita、macOS 或 Windows 11，导入主题包，或打开主题文件夹。</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" id="verification">
+      <h2>可运行的验证流程</h2>
+      <p>Koine 现在提供浏览器 E2E 测试与统一的验证入口。<code>tools/verify.sh --light</code> 检查源码策略、翻译、插件清单、类型检查、前端测试与生产构建；<code>--full</code> 还会运行 Rust 测试和浏览器 E2E 套件。GitHub Actions 会在 push 和 pull request 时同时运行两者。</p>
+      <p>源码文件会被审计保持在 600 行以下且仅使用 ASCII 字符，让核心保持小巧，插件保持自包含。</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>

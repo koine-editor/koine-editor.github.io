@@ -9,6 +9,8 @@ the `main` branch with GitHub Pages. No build step is required.
 
 - `index.html` - English page
 - `zh-CN.html` - Simplified Chinese page
+- `whats-new.html` - English release highlights
+- `whats-new-zh-CN.html` - Simplified Chinese release highlights
 - `assets/style.css` - site styles and CMU font faces
 - `assets/site.js` - light/dark/system theme menu and language-link anchors
 - `assets/fonts/` - bundled Computer Modern Unicode fonts (`OFL.txt`, `FONT-NOTICE.md`)
