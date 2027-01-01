@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koine &mdash; A modular editor for document source and typeset pages</title>
+<meta name="description" content="Koine is a free, open-source modular editor for LaTeX, Typst, Roff, BibTeX and AsciiDoc: source on the left, typeset PDF on the right, language support delivered by Lua plugins.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="#features">Features</a>
+    <a href="#themes">Themes</a>
+    <a href="#plugins">Plugins</a>
+    <a href="#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <img class="app-icon" src="assets/img/koine-icon.svg" width="200" height="200" alt="Koine">
+    <div>
+      <h1>Koine</h1>
+      <p class="subtitle">A modular editor for document source and typeset pages</p>
+      <p class="free">Free and open source &middot; BSD-2-Clause</p>
+      <div class="hero-actions">
+        <a class="download" href="#get-koine">Get Koine</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">Releases</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine-plugins">Official plugins</a>
+      </div>
+    </div>
+  </section>
+  <div class="credits"><p>Tauri 2 &middot; Rust &middot; TypeScript &middot; Lua plugins &middot; CSS themes</p></div>
+
+  <section class="screenshot">
+    <figure>
+      <img src="assets/img/koine-editor.png" width="1440" height="900" alt="Koine editing a Typst document on the left with the live typeset PDF preview on the right">
+      <figcaption>Source on the left, the typeset page on the right. Typst watch mode rebuilds and refreshes the preview while you write.</figcaption>
+    </figure>
+  </section>
+
+  <div class="content">
+    <p class="about">Koine follows UNIX and KISS ideas: keep the core small, compose clear pieces, and let plugins and CSS theme packages describe formats and appearances instead of growing special cases in the editor.</p>
+
+    <div class="features" id="features">
+      <div>
+        <h2>Source and page</h2>
+        <p>A CodeMirror 6 editor beside a continuous multi-page PDF.js preview. Page tracking, zoom, fit width, reload and presentation mode are built in.</p>
+      </div>
+      <div>
+        <h2>Formats as plugins</h2>
+        <p>Typst, TeX, Roff, BibTeX and AsciiDoc support comes from small Lua plugins. The app ships with no language plugins by default; install only what you need.</p>
+      </div>
+      <div>
+        <h2>Themes as packages</h2>
+        <p>Interface and document themes are independent <code>.kns</code> packages. Switch interface styles, icons and fonts without changing the editor theme.</p>
+      </div>
+    </div>
+
+    <section class="details" id="themes">
+      <h2>Interface and document themes</h2>
+      <p>Appearance is split into two independent axes. Interface themes style the application shell, dialogs, icons and fonts; document themes style the source editor's colors, syntax palette, gutter and typography. Each axis is selected separately, and a theme package declares its kind in <code>manifest.toml</code> so it cannot be imported through the wrong surface.</p>
+      <p>Interface themes are imported as <code>.kns</code> packages in Settings &rarr; Appearance &rarr; Interface style. The bundled defaults are Carbon and LaTeX Code; official themes include Adwaita, macOS and Windows 11.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings.png" width="1440" height="900" alt="Appearance settings with the interface style selector, theme package import and open folder button">
+          <figcaption>Appearance settings: choose an interface style, import a theme package, or open the theme folder.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-adwaita.png" width="1440" height="900" alt="Koine with the Adwaita interface theme and the LaTeX Code document theme">
+          <figcaption>The Adwaita interface theme with its own icons and fonts, alongside the LaTeX Code editor theme.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="plugins">
+      <h2>Language support as packages</h2>
+      <p>Each document format is described by a <code>.knx</code> Lua plugin with its own syntax highlighting, outline rules, completions, build command and optional continuous watch mode. Plugins declare capabilities, can be signed with Ed25519 and update through their own manifest.</p>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Plugin</th><th>Extensions</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Typst</td><td><code>.typ</code></td><td>Syntax, completions, outline, <code>typst watch</code></td></tr>
+              <tr><td>TeX</td><td><code>.tex</code> <code>.ltx</code></td><td>Renderer choice, log diagnostics, SyncTeX</td></tr>
+              <tr><td>Roff</td><td><code>.roff</code> <code>.man</code> <code>.ms</code></td><td>Macro package choice, groff PDF, troff hooks</td></tr>
+              <tr><td>BibTeX</td><td><code>.bib</code></td><td>Bibliography syntax and entry outline</td></tr>
+              <tr><td>AsciiDoc</td><td><code>.adoc</code> <code>.ad</code></td><td>Syntax, outline and PDF build</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine plugin manager showing the Typst, TeX, Roff, BibTeX and AsciiDoc plugins">
+          <figcaption>The plugin manager, with per-plugin settings, capability badges and trust controls.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="get-koine">
+      <h2>Get Koine</h2>
+      <p>Koine is currently a runnable prototype. Release packages will be published on GitHub Releases as builds become available; until then, build it from source:</p>
+      <pre><code>cd app
+npm install
+npm run tauri dev</code></pre>
+      <p class="requirement">Requires Rust, Node.js, and on Linux WebKitGTK 4.1 development packages. Windows uses WebView2 and macOS uses the system WebView. The repository-root launcher <code>tools/openwindow.sh</code> wraps the local Podman development container.</p>
+      <div class="download-row">
+        <a class="download" href="https://github.com/koine-editor/koine">Source on GitHub</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">Releases</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine#build-from-source">Build notes</a>
+      </div>
+    </section>
+
+    <section class="details" id="ecosystem">
+      <h2>The Koine ecosystem</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Repository</th><th>Contents</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://github.com/koine-editor/koine">koine</a></td><td>Desktop application: Tauri 2 shell, Rust backend and TypeScript UI</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>Official Typst, TeX, Roff, BibTeX and AsciiDoc plugins</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-themes">koine-themes</a></td><td>Official interface and document themes, and the <code>.kns</code> specification</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="license">Koine is released under the <a href="https://github.com/koine-editor/koine/blob/main/LICENSE">BSD 2-Clause License</a>. Bundled third-party components, fonts and icons keep their own licenses; the in-application About page lists the bundled credits.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>

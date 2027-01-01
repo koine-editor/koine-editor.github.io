@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koine — 面向文档源码与排版页面的模块化编辑器</title>
+<meta name="description" content="Koine 是一个自由、开源的模块化编辑器，面向 LaTeX、Typst、Roff、BibTeX 与 AsciiDoc：左侧源码，右侧排版 PDF，语言支持由 Lua 插件提供。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-CN" href="zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="index.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="#features">特性</a>
+    <a href="#themes">主题</a>
+    <a href="#plugins">插件</a>
+    <a href="#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <img class="app-icon" src="assets/img/koine-icon.svg" width="200" height="200" alt="Koine">
+    <div>
+      <h1>Koine</h1>
+      <p class="subtitle">面向文档源码与排版页面的模块化编辑器</p>
+      <p class="free">自由开源 · BSD-2-Clause</p>
+      <div class="hero-actions">
+        <a class="download" href="#get-koine">获取 Koine</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">发布版本</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine-plugins">官方插件</a>
+      </div>
+    </div>
+  </section>
+  <div class="credits"><p>Tauri 2 · Rust · TypeScript · Lua 插件 · CSS 主题</p></div>
+
+  <section class="screenshot">
+    <figure>
+      <img src="assets/img/koine-editor.png" width="1440" height="900" alt="在 Koine 左侧编辑 Typst 文档，右侧显示实时排版的 PDF 预览">
+      <figcaption>左侧是文档源码，右侧是排版页面。Typst 监听模式会在写作时自动重新构建并刷新预览。</figcaption>
+    </figure>
+  </section>
+
+  <div class="content">
+    <p class="about">Koine 遵循 UNIX 与 KISS 理念：保持核心小巧，把清晰的部分组合起来，让插件与 CSS 主题包来描述格式和外观，而不是在编辑器里不断增加特例。</p>
+
+    <div class="features" id="features">
+      <div>
+        <h2>源码与页面</h2>
+        <p>左侧是 CodeMirror 6 编辑器，右侧是连续多页的 PDF.js 预览，内置页码跟踪、缩放、适应宽度、重新加载和演示模式。</p>
+      </div>
+      <div>
+        <h2>格式即插件</h2>
+        <p>Typst、TeX、Roff、BibTeX 与 AsciiDoc 支持来自小型 Lua 插件。应用默认不附带任何语言插件，只安装需要的部分。</p>
+      </div>
+      <div>
+        <h2>主题即主题包</h2>
+        <p>界面主题与文档主题是相互独立的 <code>.kns</code> 主题包。切换界面风格、图标和字体时不会改变编辑器主题。</p>
+      </div>
+    </div>
+
+    <section class="details" id="themes">
+      <h2>界面主题与文档主题</h2>
+      <p>外观拆分为两条独立轴线：界面主题控制应用程序外壳、对话框、图标与字体；文档主题控制源码编辑区的配色、语法色板、行号栏与字体排版。两条轴线分别选择，主题包在 <code>manifest.toml</code> 中声明类型，因此不会被从错误的入口导入。</p>
+      <p>界面主题在“设置 → 外观 → 界面风格”中以 <code>.kns</code> 主题包导入。随包默认提供 Carbon 与 LaTeX Code；官方主题还包括 Adwaita、macOS 与 Windows 11。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings.png" width="1440" height="900" alt="外观设置中的界面风格选择器、主题包导入按钮与打开主题文件夹按钮">
+          <figcaption>外观设置：选择界面风格、导入主题包，或打开主题文件夹。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-adwaita.png" width="1440" height="900" alt="应用 Adwaita 界面主题与 LaTeX Code 文档主题的 Koine">
+          <figcaption>Adwaita 界面主题带有自己的图标和字体，同时搭配 LaTeX Code 编辑器主题。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="plugins">
+      <h2>以插件包提供语言支持</h2>
+      <p>每一种文档格式都由一个 <code>.knx</code> Lua 插件描述，带有自己的语法高亮、大纲规则、补全、构建命令以及可选的连续监听模式。插件声明能力，可以使用 Ed25519 签名，并通过自己的清单更新。</p>
+      <div class="split">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>插件</th><th>扩展名</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Typst</td><td><code>.typ</code></td><td>语法、补全、大纲、<code>typst watch</code></td></tr>
+              <tr><td>TeX</td><td><code>.tex</code> <code>.ltx</code></td><td>渲染器选择、日志诊断、SyncTeX</td></tr>
+              <tr><td>Roff</td><td><code>.roff</code> <code>.man</code> <code>.ms</code></td><td>宏包选择、groff PDF、troff 钩子</td></tr>
+              <tr><td>BibTeX</td><td><code>.bib</code></td><td>参考文献语法与条目大纲</td></tr>
+              <tr><td>AsciiDoc</td><td><code>.adoc</code> <code>.ad</code></td><td>语法、大纲与 PDF 构建</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine 插件管理器中显示 Typst、TeX、Roff、BibTeX 与 AsciiDoc 插件">
+          <figcaption>插件管理器，提供逐插件设置、能力标签与信任管理。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="get-koine">
+      <h2>获取 Koine</h2>
+      <p>Koine 目前是一个可以运行的原型。可安装的发布包将在构建就绪后发布于 GitHub Releases；在此之前，可以从源码构建：</p>
+      <pre><code>cd app
+npm install
+npm run tauri dev</code></pre>
+      <p class="requirement">需要 Rust、Node.js；在 Linux 上还需要 WebKitGTK 4.1 开发包。Windows 使用 WebView2，macOS 使用系统 WebView。仓库根目录的启动脚本 <code>tools/openwindow.sh</code> 封装了本地 Podman 开发容器。</p>
+      <div class="download-row">
+        <a class="download" href="https://github.com/koine-editor/koine">GitHub 源码</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">发布版本</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine#build-from-source">构建说明</a>
+      </div>
+    </section>
+
+    <section class="details" id="ecosystem">
+      <h2>Koine 生态</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>仓库</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://github.com/koine-editor/koine">koine</a></td><td>桌面应用：Tauri 2 外壳、Rust 后端与 TypeScript 界面</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a></td><td>官方 Typst、TeX、Roff、BibTeX 与 AsciiDoc 插件</td></tr>
+            <tr><td><a href="https://github.com/koine-editor/koine-themes">koine-themes</a></td><td>官方界面与文档主题，以及 <code>.kns</code> 格式规范</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="license">Koine 采用 <a href="https://github.com/koine-editor/koine/blob/main/LICENSE">BSD 2-Clause 许可证</a>发布。随包附带的第三方组件、字体和图标保留各自许可证；应用内“关于”页面列出了随包致谢信息。</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>
