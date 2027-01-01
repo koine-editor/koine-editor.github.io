@@ -132,14 +132,15 @@
 
     <section class="details" id="get-koine">
       <h2>获取 Koine</h2>
-      <p>Koine 目前是一个可以运行的原型。可安装的发布包将在构建就绪后发布于 GitHub Releases；在此之前，可以从源码构建：</p>
+      <p>首个测试版本 <code>v0.1.0-unstable</code> 已在 GitHub Releases 发布，提供 Linux、Windows 与 macOS 安装包。macOS 与 Windows 包未签名；插件需单独安装。</p>
       <pre><code>cd app
 npm install
 npm run tauri dev</code></pre>
       <p class="requirement">需要 Rust、Node.js；在 Linux 上还需要 WebKitGTK 4.1 开发包。Windows 使用 WebView2，macOS 使用系统 WebView。仓库根目录的启动脚本 <code>tools/openwindow.sh</code> 封装了本地 Podman 开发容器。</p>
       <div class="download-row">
-        <a class="download" href="https://github.com/koine-editor/koine">GitHub 源码</a>
-        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">发布版本</a>
+        <a class="download" href="https://github.com/koine-editor/koine/releases/tag/v0.1.0-unstable">下载 v0.1.0-unstable</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine/releases">全部版本</a>
+        <a class="secondary-link" href="https://github.com/koine-editor/koine">GitHub 源码</a>
         <a class="secondary-link" href="https://github.com/koine-editor/koine#build-from-source">构建说明</a>
       </div>
     </section>
