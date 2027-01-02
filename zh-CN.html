@@ -65,7 +65,7 @@
 
   <section class="screenshot">
     <figure>
-      <img src="assets/img/koine-editor.png" width="1440" height="900" alt="在 Koine 左侧编辑 Typst 文档，右侧显示实时排版的 PDF 预览">
+      <img src="assets/img/koine-editor.png" width="1280" height="820" alt="在 Koine 中编辑 Typst 文档，右侧显示实时 PDF 预览，并带有插件插入菜单与构建工具栏">
       <figcaption>左侧是文档源码，右侧是排版页面。Typst 监听模式会在写作时自动重新构建并刷新预览。</figcaption>
     </figure>
   </section>
@@ -88,14 +88,48 @@
       </div>
     </div>
 
+    <section class="details" id="insert">
+      <h2>由插件声明的插入菜单</h2>
+      <p>语言插件自行描述插入菜单：章节、列表、图片、表格、公式与引用来自当前激活的插件，而不是写死在编辑器里。表格条目会打开带手动行列输入的网格选择器，模板支持选区与光标占位符。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="由当前语言插件提供的插入菜单，包含章节、内容、数学与引用分组">
+          <figcaption>由当前语言插件声明的插入菜单，每个条目都带有提示与图标。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="带行列输入框的表格网格选择器">
+          <figcaption>表格选择器：悬停选择网格，或手动输入准确的行数与列数。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="settings">
+      <h2>贴合工作流的设置</h2>
+      <p>设置按任务分组：带逐插件覆盖的构建默认值、编辑器字体与显示选项、可搜索的快捷键参考、网络代理规则、更新与插件管理。重置可以只作用于当前页或全部设置。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="包含全局构建行为与逐插件覆盖的构建设置">
+          <figcaption>构建默认值、逐插件覆盖与配置入口。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-keyboard.png" width="1280" height="820" alt="可搜索的快捷键参考表">
+          <figcaption>可搜索的全局与编辑器快捷键参考。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="编辑器代码字体、显示选项与文档主题设置">
+          <figcaption>编辑器字体、显示开关与文档主题控制。</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="details" id="themes">
       <h2>界面主题与文档主题</h2>
       <p>外观拆分为两条独立轴线：界面主题控制应用程序外壳、对话框、图标与字体；文档主题控制源码编辑区的配色、语法色板、行号栏与字体排版。两条轴线分别选择，主题包在 <code>manifest.toml</code> 中声明类型，因此不会被从错误的入口导入。</p>
-      <p>界面主题在“设置 → 外观 → 界面风格”中以 <code>.kns</code> 主题包导入。随包默认提供 Carbon 与 LaTeX Code；官方主题还包括 Adwaita、macOS 与 Windows 11。</p>
+      <p>界面主题在“设置 → 外观 → 界面风格”中以 <code>.kns</code> 主题包导入。内置 Koine 与 Carbon 界面主题以及 LaTeX Code 文档主题；Adwaita、macOS 与 Windows 11 位于主题仓库。</p>
       <div class="gallery">
         <figure>
-          <img src="assets/img/koine-settings.png" width="1440" height="900" alt="外观设置中的界面风格选择器、主题包导入按钮与打开主题文件夹按钮">
-          <figcaption>外观设置：选择界面风格、导入主题包，或打开主题文件夹。</figcaption>
+          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="外观设置：界面主题与风格、强调色和界面字体">
+          <figcaption>外观设置：界面主题、风格、强调色、字体与主题包管理。</figcaption>
         </figure>
         <figure>
           <img src="assets/img/koine-adwaita.png" width="1440" height="900" alt="应用 Adwaita 界面主题与 LaTeX Code 文档主题的 Koine">
@@ -124,7 +158,7 @@
           </table>
         </div>
         <figure>
-          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine 插件管理器中显示 AsciiDoc、BibTeX 与 Man 插件">
+          <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine 插件管理器中显示已安装语言插件与能力标签">
           <figcaption>插件管理器，提供逐插件设置、能力标签与信任管理。</figcaption>
         </figure>
       </div>

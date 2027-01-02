@@ -65,7 +65,7 @@
 
   <section class="screenshot">
     <figure>
-      <img src="assets/img/koine-editor.png" width="1440" height="900" alt="Koine editing a Typst document on the left with the live typeset PDF preview on the right">
+      <img src="assets/img/koine-editor.png" width="1280" height="820" alt="Koine editing a Typst document with the live PDF preview, plugin Insert menu and Build toolbar">
       <figcaption>Source on the left, the typeset page on the right. Typst watch mode rebuilds and refreshes the preview while you write.</figcaption>
     </figure>
   </section>
@@ -88,14 +88,48 @@
       </div>
     </div>
 
+    <section class="details" id="insert">
+      <h2>Plugin-declared insert menus</h2>
+      <p>Language plugins describe the Insert menu themselves: sectioning, lists, figures, tables, math and references come from the active plugin rather than being hardcoded in the editor. Table entries open a grid picker with manual row and column controls, and templates support selection and cursor placeholders.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="Insert menu populated by the active language plugin, with sectioning, content, math and reference groups">
+          <figcaption>The Insert menu declared by the active language plugin, with hints and glyphs for every entry.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="Table grid picker with rows and columns controls">
+          <figcaption>The table picker: choose a grid on hover or type the exact row and column count.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="settings">
+      <h2>Settings that fit the workflow</h2>
+      <p>Settings are grouped by task: build defaults with per-plugin overrides, editor typography and display options, a searchable keyboard shortcut reference, network proxy rules, updates and plugin management. Reset controls work per page or for every setting.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="Build settings with global build behavior and per-plugin overrides">
+          <figcaption>Build defaults with per-plugin overrides and configure shortcuts.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-keyboard.png" width="1280" height="820" alt="Keyboard shortcut reference with search">
+          <figcaption>A searchable reference for global and editor shortcuts.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="Editor settings for code font, display options and document themes">
+          <figcaption>Editor typography, display toggles and document theme controls.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="details" id="themes">
       <h2>Interface and document themes</h2>
       <p>Appearance is split into two independent axes. Interface themes style the application shell, dialogs, icons and fonts; document themes style the source editor's colors, syntax palette, gutter and typography. Each axis is selected separately, and a theme package declares its kind in <code>manifest.toml</code> so it cannot be imported through the wrong surface.</p>
-      <p>Interface themes are imported as <code>.kns</code> packages in Settings &rarr; Appearance &rarr; Interface style. The bundled defaults are Carbon and LaTeX Code; official themes include Adwaita, macOS and Windows 11.</p>
+      <p>Interface themes are imported as <code>.kns</code> packages in Settings &rarr; Appearance &rarr; Interface style. Koine and Carbon are bundled for the interface, LaTeX Code for the document; Adwaita, macOS and Windows 11 ship in the themes repository.</p>
       <div class="gallery">
         <figure>
-          <img src="assets/img/koine-settings.png" width="1440" height="900" alt="Appearance settings with the interface style selector, theme package import and open folder button">
-          <figcaption>Appearance settings: choose an interface style, import a theme package, or open the theme folder.</figcaption>
+          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="Appearance settings with interface theme, style, accent color and typography">
+          <figcaption>Appearance settings: interface theme, style, accent color, typography and theme package management.</figcaption>
         </figure>
         <figure>
           <img src="assets/img/koine-adwaita.png" width="1440" height="900" alt="Koine with the Adwaita interface theme and the LaTeX Code document theme">
@@ -124,7 +158,7 @@
           </table>
         </div>
         <figure>
-          <img src="assets/img/koine-plugins.png" width="1440" height="900" alt="Koine plugin manager showing AsciiDoc, BibTeX and Man plugins">
+          <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine plugin manager showing installed language plugins with capabilities">
           <figcaption>The plugin manager, with per-plugin settings, capability badges and trust controls.</figcaption>
         </figure>
       </div>
