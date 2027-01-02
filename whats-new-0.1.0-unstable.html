@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new in 0.1.0-unstable &mdash; Koine</title>
+<meta name="description" content="Koine 0.1.0-unstable: first public test release of the modular document editor.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="whats-new-0.1.0-unstable.html">
+<link rel="alternate" hreflang="zh-CN" href="whats-new-0.1.0-unstable-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="whats-new-0.1.0-unstable.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="whats-new-0.1.0-unstable-zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#themes">Themes</a>
+    <a href="index.html#plugins">Plugins</a>
+    <a href="index.html#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">WHAT'S NEW IN 0.1.0-UNSTABLE</p>
+    <h1>What's new in 0.1.0-unstable</h1>
+    <p class="page-lede">First public test release of the modular Koine editor.</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="whats-new.html">&larr; All versions</a></p>
+    <section class="details" id="highlights">
+      <h2>Highlights</h2>
+      <ul>
+        <li>Split editor and PDF preview with SyncTeX, multi-document tabs, root documents, recent files and per-language plugins.</li>
+        <li>Language support ships separately as Lua <code>.knx</code> packages; the application ships with no plugins by default.</li>
+        <li>Declarative syntax highlighting, completion, indentation, environment pairs and line continuations come from plugin declarations.</li>
+        <li>Build hooks support live previews, temporary-file cleanup and automatic reruns when a LaTeX log requests another pass.</li>
+        <li>Interface and document themes are separate axes; <code>.kns</code> theme packages can be imported from Settings.</li>
+        <li>Presentation mode with blank screen, end screen and double-buffered page rendering.</li>
+        <li>Built-in updater discovers the newest release on the selected channel, verifies SHA-256 and installs after exit on Linux, Windows and macOS.</li>
+      </ul>
+      <p>Read the full <a href="https://github.com/koine-editor/koine/blob/v0.1.0-unstable/release-notes/v0.1.0-unstable.md">release notes</a> or <a href="https://github.com/koine-editor/koine/releases/tag/v0.1.0-unstable">download v0.1.0-unstable</a>.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>

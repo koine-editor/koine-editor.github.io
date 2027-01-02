@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new in 0.3.0-unstable &mdash; Koine</title>
-<meta name="description" content="Koine 0.3.0-unstable: plugin API v1.3, plugin-declared insert menus and symbols, a rebuilt Settings window and native Linux file dialogs.">
+<title>What's New &mdash; Koine</title>
+<meta name="description" content="Koine release notes: what's new in each version of the modular document editor.">
 <link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="whats-new.html">
 <link rel="alternate" hreflang="zh-CN" href="whats-new-zh-CN.html">
@@ -49,72 +49,14 @@
 </header>
 <main id="main">
   <div class="page-head">
-    <p class="eyebrow">WHAT'S NEW IN 0.3.0-UNSTABLE</p>
-    <h1>What's new in 0.3.0-unstable</h1>
-    <p class="page-lede">Plugin API v1.3, plugin-declared insert menus and symbols, a rebuilt Settings window, and native Linux file dialogs.</p>
+    <h1>What's New</h1>
   </div>
   <div class="content whats-new">
-    <section class="details" id="insert">
-      <h2>Insert menus come from plugins</h2>
-      <p>The toolbar Insert button now appears only when the active language plugin declares an insert hook. Groups and items&mdash;sectioning, lists, figures, tables, math, citations and references&mdash;come from Lua rather than hardcoded editor logic. Table entries open a grid picker with manual row and column inputs, and templates support <code>{selection}</code> and <code>${1}</code> cursor placeholders with indentation-aware insertion.</p>
-      <div class="gallery">
-        <figure>
-          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="Insert menu populated by the active language plugin with sectioning, content, math and reference groups">
-          <figcaption>The Insert menu declared by the active language plugin, with hints and glyphs for every entry.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="Table grid picker with rows and columns controls">
-          <figcaption>The table picker: choose a grid on hover or type the exact row and column count.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="details" id="settings">
-      <h2>Settings rebuilt around tasks</h2>
-      <p>Settings is now split into General, Appearance, Editor, Preview, Build, Keyboard, Network, Updates, Plugins and About pages. Build behavior has global defaults with per-plugin overrides and reset, the Keyboard page is a searchable shortcut reference, document theme overrides sit behind a disclosure panel, and reset controls work per page or for all settings.</p>
-      <div class="gallery">
-        <figure>
-          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="Appearance settings with interface theme, style, accent color and typography">
-          <figcaption>Appearance settings: interface theme and style, accent color, typography and theme package management.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="Build settings with global build behavior and per-plugin overrides">
-          <figcaption>Build defaults with per-plugin overrides and configure shortcuts.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/koine-settings-keyboard.png" width="1280" height="820" alt="Keyboard shortcut reference with search">
-          <figcaption>A searchable reference for global and editor shortcuts.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="Editor settings for code font, display options and document themes">
-          <figcaption>Editor typography, display toggles and document theme controls.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="details" id="plugins">
-      <h2>Language policy moves into plugins</h2>
-      <p>Host API v1.3 moves build log diagnostics, rerun decisions and symbol catalogs out of the core. The TeX plugin owns its LaTeX log parser and rerun rules, the Typst plugin owns its diagnostics parser, and all seven official language plugins ship localized symbol catalogs. Insert actions are stateless, and plugins can load bundled Lua modules with <code>koine.require</code>.</p>
-      <p>Official API v1.3 packages are available from the plugin repository: TeX 0.1.5, Typst 0.1.4, Roff/Man/AsciiDoc 0.1.4 and Quarto/BibTeX/AI 0.1.3.</p>
-      <figure>
-        <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine plugin manager with API v1.3 language plugins, capability badges and trust controls">
-        <figcaption>The plugin manager with API v1.3 language plugins, capability badges and trust controls.</figcaption>
-      </figure>
-    </section>
-
-    <section class="details" id="dialogs">
-      <h2>Native file dialogs on every desktop</h2>
-      <p>On Linux, open, save and folder dialogs now use the XDG desktop portal first, so GNOME shows its native dialog and KDE Plasma shows its Plasma dialog. The GTK4 helper remains as a fallback when no portal is available. Windows and macOS continue to use their native dialogs.</p>
-      <figure>
-        <img src="assets/img/koine-editor.png" width="1280" height="820" alt="Koine editing a Typst document with live PDF preview, plugin Insert menu and Build toolbar">
-        <figcaption>Koine editing a Typst document with live preview, the plugin Insert menu and the Build toolbar.</figcaption>
-      </figure>
-    </section>
-
-    <section class="details" id="release">
-      <h2>Get 0.3.0-unstable</h2>
-      <p>The release is available on <a href="https://github.com/koine-editor/koine/releases/tag/v0.3.0-unstable">GitHub Releases</a> for Linux, Windows and macOS, with <code>latest.json</code> and <code>SHA256SUMS.txt</code>. See the <a href="https://github.com/koine-editor/koine/blob/v0.3.0-unstable/release-notes/v0.3.0-unstable.md">release notes</a> for details.</p>
-    </section>
+    <ul class="release-list">
+      <li><a href="whats-new-0.3.0-unstable.html"><span class="release-name">Koine 0.3.0-unstable</span><span class="release-date">2027-01-02</span></a></li>
+      <li><a href="whats-new-0.2.0-unstable.html"><span class="release-name">Koine 0.2.0-unstable</span><span class="release-date">2027-01-01</span></a></li>
+      <li><a href="whats-new-0.1.0-unstable.html"><span class="release-name">Koine 0.1.0-unstable</span><span class="release-date">2027-01-01</span></a></li>
+    </ul>
   </div>
 </main>
 <footer>

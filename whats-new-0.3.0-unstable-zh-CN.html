@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0.3.0-unstable 新功能 — Koine</title>
+<meta name="description" content="Koine 0.3.0-unstable：插件 API v1.3、由插件声明的插入菜单与符号目录、重构的设置窗口与 Linux 原生文件对话框。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="whats-new-0.3.0-unstable.html">
+<link rel="alternate" hreflang="zh-CN" href="whats-new-0.3.0-unstable-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="whats-new-0.3.0-unstable.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="whats-new-0.3.0-unstable.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">0.3.0-UNSTABLE 新功能</p>
+    <h1>0.3.0-unstable 新功能</h1>
+    <p class="page-lede">插件 API v1.3、由插件声明的插入菜单与符号目录、重构的设置窗口，以及 Linux 原生文件对话框。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="whats-new-zh-CN.html">&larr; 全部版本</a></p>
+    <section class="details" id="insert">
+      <h2>插入菜单由插件提供</h2>
+      <p>工具栏的“插入”按钮现在只在当前语言插件声明了 insert hook 时出现。章节、列表、图片、表格、公式、引用与链接等分组和条目来自 Lua 插件，而不是写死在编辑器核心中。表格条目会打开带手动行列输入的网格选择器；模板支持 <code>{selection}</code> 与 <code>${1}</code> 光标占位符，并按当前行缩进插入。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="由当前语言插件提供的插入菜单，包含章节、内容、数学与引用分组">
+          <figcaption>由当前语言插件声明的插入菜单，每个条目都带有提示与图标。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="带行列输入框的表格网格选择器">
+          <figcaption>表格选择器：悬停选择网格，或手动输入准确的行数与列数。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="settings">
+      <h2>围绕任务重构的设置</h2>
+      <p>设置现在分为通用、外观、编辑器、预览、构建、键盘、网络、更新、插件与关于页面。构建行为提供全局默认值和逐插件覆盖与重置，键盘页是可搜索的快捷键参考，文档主题覆盖项收在折叠面板中，重置既可以只作用于当前页，也可以恢复全部设置。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="外观设置：界面主题与风格、强调色和界面字体">
+          <figcaption>外观设置：界面主题与风格、强调色、字体与主题包管理。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="包含全局构建行为与逐插件覆盖的构建设置">
+          <figcaption>构建默认值、逐插件覆盖与配置入口。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-keyboard.png" width="1280" height="820" alt="可搜索的快捷键参考表">
+          <figcaption>可搜索的全局与编辑器快捷键参考。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="编辑器代码字体、显示选项与文档主题设置">
+          <figcaption>编辑器字体、显示开关与文档主题控制。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="plugins">
+      <h2>语言策略下放到插件</h2>
+      <p>宿主 API v1.3 将构建日志诊断、重跑判定和符号目录移出核心。TeX 插件负责自己的 LaTeX 日志解析与重跑规则，Typst 插件负责自己的诊断解析，七个官方语言插件都提供本地化的符号目录。插入动作变为无状态调用，插件也可以通过 <code>koine.require</code> 加载随包附带的 Lua 模块。</p>
+      <p>官方 API v1.3 插件包已在插件仓库发布：TeX 0.1.5、Typst 0.1.4、Roff/Man/AsciiDoc 0.1.4，以及 Quarto/BibTeX/AI 0.1.3。</p>
+      <figure>
+        <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="显示 API v1.3 语言插件、能力标签与信任控制的 Koine 插件管理器">
+        <figcaption>插件管理器中的 API v1.3 语言插件、能力标签与信任控制。</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" id="dialogs">
+      <h2>各桌面环境原生文件对话框</h2>
+      <p>Linux 上的打开、保存与选择目录对话框现在优先走 XDG desktop portal，因此 GNOME 显示原生 GTK 对话框，KDE Plasma 显示 Plasma 对话框；没有 portal 时回退到 GTK4 辅助进程。Windows 与 macOS 继续使用系统原生对话框。</p>
+      <figure>
+        <img src="assets/img/koine-editor.png" width="1280" height="820" alt="在 Koine 中编辑 Typst 文档，右侧显示实时 PDF 预览，并带有插件插入菜单与构建工具栏">
+        <figcaption>在 Koine 中编辑 Typst 文档：实时预览、插件插入菜单与构建工具栏。</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" id="release">
+      <h2>获取 0.3.0-unstable</h2>
+      <p>该版本已在 <a href="https://github.com/koine-editor/koine/releases/tag/v0.3.0-unstable">GitHub Releases</a> 发布，提供 Linux、Windows 与 macOS 安装包，以及 <code>latest.json</code> 与 <code>SHA256SUMS.txt</code>。详细说明见 <a href="https://github.com/koine-editor/koine/blob/v0.3.0-unstable/release-notes/v0.3.0-unstable.md">发布说明</a>。</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>
