@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's New &mdash; Koine</title>
-<meta name="description" content="Recent Koine updates: mandoc man page live previews, pluggable HTML and terminal previews, plugin-owned syntax highlighting, theme packages and verification.">
+<title>What's new in 0.3.0-unstable &mdash; Koine</title>
+<meta name="description" content="Koine 0.3.0-unstable: plugin API v1.3, plugin-declared insert menus and symbols, a rebuilt Settings window and native Linux file dialogs.">
 <link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="whats-new.html">
 <link rel="alternate" hreflang="zh-CN" href="whats-new-zh-CN.html">
@@ -49,56 +49,71 @@
 </header>
 <main id="main">
   <div class="page-head">
-    <p class="eyebrow">WHAT'S NEW</p>
-    <h1>Recent updates</h1>
-    <p class="page-lede">Man page live previews, pluggable preview panes, plugin-owned syntax and a verified release workflow.</p>
+    <p class="eyebrow">WHAT'S NEW IN 0.3.0-UNSTABLE</p>
+    <h1>What's new in 0.3.0-unstable</h1>
+    <p class="page-lede">Plugin API v1.3, plugin-declared insert menus and symbols, a rebuilt Settings window, and native Linux file dialogs.</p>
   </div>
   <div class="content whats-new">
-    <section class="details" id="man">
-      <h2>Man pages, previewed live</h2>
-      <p>The new <code>Man</code> plugin renders <code>.man</code> and section <code>.1</code>&ndash;<code>.9</code> files with <code>mandoc</code>. Every build produces both an HTML page and a terminal-formatted page, and the preview pane offers a tab for each. Edit the source and the previews rebuild while you write; no manual rebuild is needed.</p>
-      <p>The HTML preview is sandboxed and script-free, while the terminal preview strips overstrike formatting and renders ANSI color and emphasis in a monospace CMU Typewriter face.</p>
+    <section class="details" id="insert">
+      <h2>Insert menus come from plugins</h2>
+      <p>The toolbar Insert button now appears only when the active language plugin declares an insert hook. Groups and items&mdash;sectioning, lists, figures, tables, math, citations and references&mdash;come from Lua rather than hardcoded editor logic. Table entries open a grid picker with manual row and column inputs, and templates support <code>{selection}</code> and <code>${1}</code> cursor placeholders with indentation-aware insertion.</p>
       <div class="gallery">
         <figure>
-          <img src="assets/img/koine-man-html.png" width="1440" height="900" alt="Koine man page preview rendered as HTML with mandoc">
-          <figcaption>The Man plugin: mandoc HTML preview beside the roff source, with live rebuild enabled.</figcaption>
+          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="Insert menu populated by the active language plugin with sectioning, content, math and reference groups">
+          <figcaption>The Insert menu declared by the active language plugin, with hints and glyphs for every entry.</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/koine-man-terminal.png" width="1440" height="900" alt="Koine man page preview rendered as terminal text with mandoc">
-          <figcaption>The same man page in the terminal preview: overstrike bold and underline, monospace CMU Typewriter, ANSI ready.</figcaption>
+          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="Table grid picker with rows and columns controls">
+          <figcaption>The table picker: choose a grid on hover or type the exact row and column count.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="details" id="previews">
-      <h2>Previews beyond PDF</h2>
-      <p>Preview panes are now pluggable. A plugin's build hook can declare PDF, HTML, terminal or text previews with per-output artifacts and secondary commands; existing plugins that only return <code>artifact</code> continue to work as PDF previews.</p>
-      <p>When there is more than one output, tabs appear in the preview toolbar. PDF-only controls &mdash; page navigation, zoom, fit width, presentation and SyncTeX &mdash; are hidden for the other kinds. Live refreshes keep the current preview visible, preserve scroll position, and avoid blank flashes.</p>
+    <section class="details" id="settings">
+      <h2>Settings rebuilt around tasks</h2>
+      <p>Settings is now split into General, Appearance, Editor, Preview, Build, Keyboard, Network, Updates, Plugins and About pages. Build behavior has global defaults with per-plugin overrides and reset, the Keyboard page is a searchable shortcut reference, document theme overrides sit behind a disclosure panel, and reset controls work per page or for all settings.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="Appearance settings with interface theme, style, accent color and typography">
+          <figcaption>Appearance settings: interface theme and style, accent color, typography and theme package management.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="Build settings with global build behavior and per-plugin overrides">
+          <figcaption>Build defaults with per-plugin overrides and configure shortcuts.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-keyboard.png" width="1280" height="820" alt="Keyboard shortcut reference with search">
+          <figcaption>A searchable reference for global and editor shortcuts.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="Editor settings for code font, display options and document themes">
+          <figcaption>Editor typography, display toggles and document theme controls.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="details" id="plugins">
-      <h2>Language features live in plugins</h2>
-      <p>Syntax highlighting and completion triggers are now declared by plugins: a plugin ships a <code>[syntax]</code> table with rules or a real parser module, plus an optional completion trigger. Core no longer branches on language names, and the official Typst, TeX, Roff, BibTeX, AsciiDoc and Man plugins carry their own syntax definitions.</p>
-      <p>Importing a signed plugin no longer grants trust automatically. Unknown signers stay unknown until you explicitly trust them from the plugin card or the Trust tab.</p>
+      <h2>Language policy moves into plugins</h2>
+      <p>Host API v1.3 moves build log diagnostics, rerun decisions and symbol catalogs out of the core. The TeX plugin owns its LaTeX log parser and rerun rules, the Typst plugin owns its diagnostics parser, and all seven official language plugins ship localized symbol catalogs. Insert actions are stateless, and plugins can load bundled Lua modules with <code>koine.require</code>.</p>
+      <p>Official API v1.3 packages are available from the plugin repository: TeX 0.1.5, Typst 0.1.4, Roff/Man/AsciiDoc 0.1.4 and Quarto/BibTeX/AI 0.1.3.</p>
       <figure>
-        <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine plugin manager showing AsciiDoc, BibTeX and Man plugins">
-        <figcaption>The plugin manager with installed language plugins, capability badges and explicit trust controls.</figcaption>
+        <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine plugin manager with API v1.3 language plugins, capability badges and trust controls">
+        <figcaption>The plugin manager with API v1.3 language plugins, capability badges and trust controls.</figcaption>
       </figure>
     </section>
 
-    <section class="details" id="themes">
-      <h2>Themes as packages</h2>
-      <p>Interface themes and document themes remain separate axes. Interface styles are imported as <code>.kns</code> packages in Appearance settings, and the Carbon default, Adwaita, macOS and Windows 11 themes supply their own fonts and icons. Use <em>Open folder</em> to edit an installed theme in place.</p>
+    <section class="details" id="dialogs">
+      <h2>Native file dialogs on every desktop</h2>
+      <p>On Linux, open, save and folder dialogs now use the XDG desktop portal first, so GNOME shows its native dialog and KDE Plasma shows its Plasma dialog. The GTK4 helper remains as a fallback when no portal is available. Windows and macOS continue to use their native dialogs.</p>
       <figure>
-        <img src="assets/img/koine-settings.png" width="1280" height="820" alt="Koine appearance settings with interface style choices and theme package import">
-        <figcaption>Appearance settings: interface theme, style, accent color, typography and theme package management.</figcaption>
+        <img src="assets/img/koine-editor.png" width="1280" height="820" alt="Koine editing a Typst document with live PDF preview, plugin Insert menu and Build toolbar">
+        <figcaption>Koine editing a Typst document with live preview, the plugin Insert menu and the Build toolbar.</figcaption>
       </figure>
     </section>
 
-    <section class="details" id="verification">
-      <h2>Verification you can run</h2>
-      <p>Koine now ships a browser E2E harness and one verification entry point. <code>tools/verify.sh --light</code> checks source policy, translations, plugin manifests, type checking, frontend tests and the production build; <code>--full</code> adds Rust tests and the browser E2E suite. A GitHub Actions workflow runs both on pushes and pull requests.</p>
-      <p>Source files are audited to stay under 600 lines and ASCII-only, keeping the core small and the plugins self-contained.</p>
+    <section class="details" id="release">
+      <h2>Get 0.3.0-unstable</h2>
+      <p>The release is available on <a href="https://github.com/koine-editor/koine/releases/tag/v0.3.0-unstable">GitHub Releases</a> for Linux, Windows and macOS, with <code>latest.json</code> and <code>SHA256SUMS.txt</code>. See the <a href="https://github.com/koine-editor/koine/blob/v0.3.0-unstable/release-notes/v0.3.0-unstable.md">release notes</a> for details.</p>
     </section>
   </div>
 </main>
