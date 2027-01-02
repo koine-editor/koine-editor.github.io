@@ -369,7 +369,8 @@ html[lang="zh-CN"] .page-head .page-lede {
   }
 }
 
-.release-list {
+.release-list,
+.topic-list {
   max-width: 760px;
   margin: 12px auto 0;
   padding: 0;
@@ -377,11 +378,13 @@ html[lang="zh-CN"] .page-head .page-lede {
   list-style: none;
 }
 
-.release-list li {
+.release-list li,
+.topic-list li {
   border-bottom: 1px solid var(--line);
 }
 
-.release-list a {
+.release-list a,
+.topic-list a {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -391,7 +394,8 @@ html[lang="zh-CN"] .page-head .page-lede {
   text-decoration: none;
 }
 
-.release-list a:hover {
+.release-list a:hover,
+.topic-list a:hover {
   color: var(--link);
 }
 

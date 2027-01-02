@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作区介绍 — Koine</title>
+<meta name="description" content="编辑器、侧栏、预览、构建日志与插件面板的快速导览。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-workspace.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-workspace-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-workspace.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="quick-start-workspace.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="quick-start-zh-CN.html" aria-current="page">快速上手</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>工作区介绍</h1>
+    <p class="page-lede">编辑器、侧栏、预览、构建日志与插件面板的快速导览。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start-zh-CN.html">&larr; 快速上手</a></p>
+    <section class="details" id="s1">
+      <h2>顶栏与工具栏</h2>
+      <p>顶栏包含侧栏开关（F2）、符号面板开关（F3）、打开菜单（打开...、新建、保存、最近文件）、文档标签页、编辑/分栏/预览视图模式、构建（Ctrl+B）与设置。下方工具栏包含插件声明的“插入”菜单（仅当当前语言插件声明 insert hook 时出现）、格式按钮（标题、粗体、斜体、代码、公式、列表、链接）与构建日志开关。编辑器右上角的语言标签显示当前插件，并可按文件覆盖语言插件。</p>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>侧栏</h2>
+      <ul>
+        <li>文件：显示当前或根文档，以及插件 <code>[[related]]</code> 规则引用的关联文件</li>
+        <li>大纲：按插件大纲规则解析的标题与章节</li>
+        <li>符号：当前语言插件提供的可搜索符号目录，包含最近使用与结构模板；F3 切换符号面板</li>
+        <li>统计：行数、词数与字符数</li>
+        <li>拖动侧栏分隔条调整宽度；F2 隐藏或显示侧栏</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>编辑器与预览</h2>
+      <p>中间是 CodeMirror 6 编辑器。拖动分栏分隔条调整预览宽度，在编辑、分栏与预览之间切换。预览支持 PDF、HTML、终端与文本等输出，取决于当前插件；插件产生多个预览时会显示标签页。PDF 工具栏提供页码跳转、缩放、适应宽度、演示（F5）、SyncTeX 同步与重新加载。</p>
+    </section>
+
+    <section class="details" id="s4">
+      <h2>构建日志与插件面板</h2>
+      <p>底部面板显示构建状态、可点击的诊断与原始输出；可以拖动调整高度或用 × 关闭。功能插件可通过标签页共享最右侧的插件面板（F4 切换）；语言插件不会出现在该面板中。</p>
+    </section>
+
+    <section class="details" id="s5">
+      <h2>设置</h2>
+      <p>齿轮按钮打开设置对话框，包含搜索框、页面列表，以及可重置当前页或全部设置的重置菜单。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-editor.png" width="1280" height="820" alt="在 Koine 中编辑 Typst 文档，右侧显示实时 PDF 预览，并带有插件插入菜单与构建工具栏">
+          <figcaption>默认的分栏工作区：左侧侧栏、中间源码、右侧排版预览。</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>

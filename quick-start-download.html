@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloading Koine &mdash; Koine</title>
+<meta name="description" content="Where to get Koine, which package matches your platform, and what ships separately.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-download.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-download-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-download.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="quick-start-download-zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
+    <a href="quick-start.html" aria-current="page">Quick Start</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#themes">Themes</a>
+    <a href="index.html#plugins">Plugins</a>
+    <a href="index.html#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>Downloading Koine</h1>
+    <p class="page-lede">Where to get Koine, which package matches your platform, and what ships separately.</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start.html">&larr; Quick Start</a></p>
+    <section class="details" id="s1">
+      <h2>Official downloads</h2>
+      <p>Test builds are published on <a href="https://github.com/koine-editor/koine/releases">GitHub Releases</a> on the unstable channel. The current test release is <code>v0.3.0-unstable</code>.</p>
+      <ul>
+        <li>Linux x86_64 and ARM64: <code>.deb</code>, <code>.rpm</code> and <code>.AppImage</code></li>
+        <li>Windows x86_64 and ARM64: installer (<code>.exe</code>) and portable executable</li>
+        <li>macOS Intel and Apple Silicon: <code>.dmg</code> and <code>.zip</code>; builds are unsigned, so Gatekeeper may ask for confirmation, and automatic updates only replace a copy running from a writable Applications folder</li>
+        <li>Every release includes <code>latest.json</code>, <code>BUILD-INFO.json</code> and <code>SHA256SUMS.txt</code>; verify downloaded files against <code>SHA256SUMS.txt</code></li>
+        <li><a href="https://github.com/koine-editor/koine/releases/tag/v0.3.0-unstable">Download v0.3.0-unstable</a></li>
+      </ul>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>What is not bundled</h2>
+      <p>Koine ships with no language plugins and no external typesetting tools. Official plugins are installed from the plugin repository during setup or later from Settings &rarr; Plugins. Typesetters such as TeX Live, Typst, groff, mandoc and Asciidoctor are installed separately; see <a href="quick-start-tools.html">External tools</a>.</p>
+      <p>Interface themes, document themes and language plugins are published from their own repositories as <code>.kns</code> and <code>.knx</code> packages.</p>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>Build from source</h2>
+      <p>Install Rust, Node.js and (on Linux) the WebKitGTK 4.1 development packages, then clone the repository and start the development build:</p>
+      <pre><code>git clone https://github.com/koine-editor/koine.git
+cd koine/app
+npm install
+npm run tauri dev</code></pre>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>

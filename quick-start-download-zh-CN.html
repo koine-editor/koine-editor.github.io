@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何下载 Koine — Koine</title>
+<meta name="description" content="从哪里获取 Koine、各平台应该选哪个安装包，以及哪些内容需要单独安装。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-download.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-download-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-download.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="quick-start-download.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="quick-start-zh-CN.html" aria-current="page">快速上手</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>如何下载 Koine</h1>
+    <p class="page-lede">从哪里获取 Koine、各平台应该选哪个安装包，以及哪些内容需要单独安装。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start-zh-CN.html">&larr; 快速上手</a></p>
+    <section class="details" id="s1">
+      <h2>官方下载</h2>
+      <p>测试版本通过 <a href="https://github.com/koine-editor/koine/releases">GitHub Releases</a> 的 unstable 通道发布，当前测试版本为 <code>v0.3.0-unstable</code>。</p>
+      <ul>
+        <li>Linux x86_64 与 ARM64：<code>.deb</code>、<code>.rpm</code> 与 <code>.AppImage</code></li>
+        <li>Windows x86_64 与 ARM64：安装包（<code>.exe</code>）与便携版可执行文件</li>
+        <li>macOS Intel 与 Apple Silicon：<code>.dmg</code> 与 <code>.zip</code>；安装包未签名，Gatekeeper 可能要求确认；自动更新只替换位于可写 Applications 目录中的副本</li>
+        <li>每个版本都包含 <code>latest.json</code>、<code>BUILD-INFO.json</code> 与 <code>SHA256SUMS.txt</code>；下载后请用 <code>SHA256SUMS.txt</code> 校验文件</li>
+        <li><a href="https://github.com/koine-editor/koine/releases/tag/v0.3.0-unstable">下载 v0.3.0-unstable</a></li>
+      </ul>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>哪些内容不随包附带</h2>
+      <p>Koine 不附带语言插件，也不附带排版工具。官方插件可在首次启动引导中或之后从“设置 → 插件”安装。TeX Live、Typst、groff、mandoc、Asciidoctor 等外部工具需要单独安装，详见 <a href="quick-start-tools-zh-CN.html">外部工具</a>。</p>
+      <p>界面主题、文档主题与语言插件分别从各自仓库以 <code>.kns</code> 与 <code>.knx</code> 包的形式发布。</p>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>从源码构建</h2>
+      <p>安装 Rust、Node.js 以及（Linux 上）WebKitGTK 4.1 开发包，然后克隆仓库并启动开发版本：</p>
+      <pre><code>git clone https://github.com/koine-editor/koine.git
+cd koine/app
+npm install
+npm run tauri dev</code></pre>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>

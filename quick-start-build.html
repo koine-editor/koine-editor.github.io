@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and previews &mdash; Koine</title>
+<meta name="description" content="How a build runs, where previews come from and how diagnostics appear.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-build.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-build-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-build.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="quick-start-build-zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
+    <a href="quick-start.html" aria-current="page">Quick Start</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#themes">Themes</a>
+    <a href="index.html#plugins">Plugins</a>
+    <a href="index.html#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>Building and previews</h1>
+    <p class="page-lede">How a build runs, where previews come from and how diagnostics appear.</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start.html">&larr; Quick Start</a></p>
+    <section class="details" id="s1">
+      <h2>Starting a build</h2>
+      <p>Open a document handled by an installed language plugin, or add a <code>koine.toml</code> profile in the project directory. Click <em>Build</em> (<code>Ctrl+B</code>). If no plugin handles the file, Koine reports it and points to Settings &rarr; Plugins or <code>koine.toml</code>. Build automatically on save, timeout and log visibility live in Settings &rarr; Build; plugins can override them and reset to defaults.</p>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>What a plugin build defines</h2>
+      <ul>
+        <li>Command template and per-plugin command settings, with <code>{file}</code>, <code>{name}</code>, <code>{stem}</code>, <code>{dir}</code>, <code>{out}</code> and <code>{macro_dir}</code></li>
+        <li>Expected artifact and optional previews (<code>pdf</code>, <code>html</code>, <code>text</code>, <code>terminal</code>), each with optional command and stdout redirect</li>
+        <li>Optional persistent watch mode (for example <code>typst watch</code>) or rebuild on change for one-shot commands</li>
+        <li>Temporary file cleanup after builds</li>
+        <li>Structured diagnostics and rerun decisions in plugin hooks; the host renders the result</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>Diagnostics and log</h2>
+      <p>Build logs open in the bottom panel. Structured diagnostics come from the active plugin (the TeX plugin owns its LaTeX <code>.log</code> parser and rerun checks; the Typst plugin owns its location parser). Click a diagnostic to jump to the file and line; <em>Raw output</em> shows the complete log. If a diagnostics hook fails, the raw log is still shown.</p>
+    </section>
+
+    <section class="details" id="s4">
+      <h2>Previews and SyncTeX</h2>
+      <p>A successful build refreshes the preview pane. PDF previews offer page navigation, zoom, Fit width, Present (F5) and SyncTeX Sync when the plugin declares SyncTeX support; HTML, terminal and text previews have their own tabs. Continuous watch modes update the preview while you write or save.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings-build.png" width="1280" height="820" alt="Build settings with global build behavior and per-plugin overrides">
+          <figcaption>Global build defaults and per-plugin overrides in Settings &rarr; Build.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>

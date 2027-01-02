@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing plugins &mdash; Koine</title>
+<meta name="description" content="Official language plugins, manual .knx packages, signatures and updates.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-plugins.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-plugins-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-plugins.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="quick-start-plugins-zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
+    <a href="quick-start.html" aria-current="page">Quick Start</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#themes">Themes</a>
+    <a href="index.html#plugins">Plugins</a>
+    <a href="index.html#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>Installing plugins</h1>
+    <p class="page-lede">Official language plugins, manual .knx packages, signatures and updates.</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start.html">&larr; Quick Start</a></p>
+    <section class="details" id="s1">
+      <h2>Official plugins</h2>
+      <p>The setup guide can install official plugins from the catalog. To add or manage languages later, open Settings &rarr; Plugins &rarr; Installed. The official catalog includes:</p>
+      <ul>
+        <li>Typst (<code>.typ</code>), TeX/LaTeX (<code>.tex</code>, <code>.ltx</code>), Roff (<code>.roff</code>, <code>.ms</code>, <code>.me</code>, <code>.mom</code>), Man (<code>.man</code>, <code>.1</code>&ndash;<code>.9</code>)</li>
+        <li>BibTeX (<code>.bib</code>), AsciiDoc (<code>.adoc</code>, <code>.asciidoc</code>, <code>.ad</code>), Quarto (<code>.qmd</code>)</li>
+        <li>AI Assistant, which adds a right-hand panel instead of a file extension</li>
+        <li>Official packages are published from the separate <a href="https://github.com/koine-editor/koine-plugins">koine-plugins</a> repository</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>Manual install</h2>
+      <p>Use <em>Import .knx...</em> on the Installed tab to install a package; <em>Plugin folder</em> opens the user plugin directory. Imported packages are validated before extraction and keep their settings across upgrades.</p>
+      <p>Each plugin card offers <em>Plugin settings</em> when the plugin declares settings, <em>Export...</em>, enable/disable and <em>Uninstall</em>. Export keeps the signature when files are unchanged and drops it when files have been edited.</p>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>Trust and signatures</h2>
+      <p>Koine ships with no trusted signers. Unknown signers stay unknown until you explicitly trust them; signed packages are verified with Ed25519, and unsigned packages are marked. Imports never grant trust automatically.</p>
+      <ul>
+        <li>The Trust tab lists trusted signer keys; you can rename or forget a key. Forgetting a key does not uninstall its plugins, but they become unknown signers again.</li>
+        <li>Incompatible plugin API versions are rejected before load or reported at startup with guidance to update the plugin or Koine.</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s4">
+      <h2>Plugin updates</h2>
+      <p>Installed plugins that declare an update source in <code>plugin.toml</code> can be checked under Settings &rarr; Plugins &rarr; Updates with <em>Check for updates</em> and <em>Update all</em>. Plugin updates are independent of Koine application updates.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-plugins.png" width="1280" height="820" alt="Koine plugin manager showing installed language plugins with capabilities">
+          <figcaption>Settings &rarr; Plugins shows installed packages, versions, capabilities and trust status.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>

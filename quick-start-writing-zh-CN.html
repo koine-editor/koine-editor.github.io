@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作与快捷键 — Koine</title>
+<meta name="description" content="插入菜单、格式化、符号、大纲与键盘快捷键。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-writing.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-writing-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-writing.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="quick-start-writing.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="quick-start-zh-CN.html" aria-current="page">快速上手</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>写作与快捷键</h1>
+    <p class="page-lede">插入菜单、格式化、符号、大纲与键盘快捷键。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start-zh-CN.html">&larr; 快速上手</a></p>
+    <section class="details" id="s1">
+      <h2>插件插入菜单</h2>
+      <p>当前语言插件声明插入条目后，工具栏“插入”按钮会打开按插件分组的菜单（章节、列表、图片、表格、公式、引用等）。选择条目即可插入模板。模板支持 <code>{selection}</code>（当前选区）与 <code>${1}</code>（光标位置），多行模板会跟随当前行缩进。表格条目会打开网格选择器，支持悬停选择与手动输入行数/列数。</p>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>格式化与写作辅助</h2>
+      <ul>
+        <li>格式工具栏：标题、粗体、斜体、代码、公式、列表与链接，由当前插件的 format hook 定义</li>
+        <li>侧栏中的大纲与符号面板；符号搜索匹配标签、插入文本、提示与 ID</li>
+        <li>插件补全：Tab 接受高亮补全项；Enter 继续列表与环境；Backspace 智能处理缩进</li>
+        <li><code>Ctrl+Shift+B</code> 选择成对定界符；双击也可选择成对定界符</li>
+        <li>在标签页菜单中设置根文档，或使用 <code>% !TEX root = ...</code> 等魔法注释；文件侧栏显示 <code>\input</code>、Quarto include 等关联文件</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>键盘快捷键</h2>
+      <p>“设置 → 键盘”提供可搜索的快捷键参考。默认快捷键包括：</p>
+      <ul>
+        <li>保存：<code>Ctrl+S</code>；构建并预览：<code>Ctrl+B</code></li>
+        <li>切换侧栏：<code>F2</code>；切换符号面板：<code>F3</code>；切换插件面板：<code>F4</code></li>
+        <li>界面字体放大/缩小/重置：<code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code></li>
+        <li>编辑器：Tab 接受补全；<code>Ctrl+Shift+B</code> 选择成对定界符；Enter 继续列表/环境；Backspace 智能退格</li>
+        <li>演示模式：<code>F5</code></li>
+      </ul>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-insert-menu.png" width="1280" height="820" alt="由当前语言插件提供的插入菜单">
+          <figcaption>插入菜单由当前语言插件声明。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-insert-grid.png" width="1280" height="820" alt="带行列输入框的表格网格选择器">
+          <figcaption>表格条目打开带手动行列输入的选择器。</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新与故障排查 — Koine</title>
+<meta name="description" content="更新通道、更新安装方式与常见问题修复。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-updates.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-updates-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-updates.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="quick-start-updates.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="quick-start-zh-CN.html" aria-current="page">快速上手</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>更新与故障排查</h1>
+    <p class="page-lede">更新通道、更新安装方式与常见问题修复。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start-zh-CN.html">&larr; 快速上手</a></p>
+    <section class="details" id="s1">
+      <h2>应用更新</h2>
+      <p>“设置 → 更新”显示当前版本、最新版本、安装类型与更新方式。可以选择稳定或不稳定（Unstable）更新通道；“检查更新”会查询 GitHub Releases、校验清单 SHA-256，并在 Koine 退出后安装。</p>
+      <ul>
+        <li>开发构建不会自动安装更新，请从源码更新。</li>
+        <li>如果当前安装类型没有对应包，请到发布页下载适合当前平台的安装包。</li>
+        <li>macOS 上更新器只会替换位于可写 Applications 目录中的副本，不会从 DMG 或 App Translocation 中更新。</li>
+        <li>“设置 → 网络”中的下载代理规则同时作用于应用更新与插件下载。</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>故障排查</h2>
+      <ul>
+        <li><strong>没有插件能处理此文件</strong>：在“设置 → 插件”中安装对应语言插件，或在项目目录添加 <code>koine.toml</code>；也可以用右上角语言标签为当前文件覆盖插件。</li>
+        <li><strong>找不到外部工具</strong>：安装对应工具，或在插件的“插件设置 → 后端路径”中指定路径，然后重新构建或在设置引导中重新检测。</li>
+        <li><strong>插件 API 不兼容</strong>：Koine 会在启动时报告；请更新插件（或 Koine），使 API 大版本一致且插件次版本不高于宿主。</li>
+        <li><strong>未签名或未知插件</strong>：可以导入，但在插件卡片或“信任”标签页点击“信任签名者”之前，信任状态会保持未知或“开发版”。</li>
+        <li><strong>构建失败或预览为空</strong>：打开构建日志，检查插件设置中的命令与后端路径，并用“原始输出”查看完整日志；只有构建成功才会生成可预览的产物。</li>
+        <li><strong>macOS 或 Windows 提示</strong>：安装包未签名，Gatekeeper 或 SmartScreen 可能要求确认。</li>
+        <li><strong>找不到设置引导</strong>：从“设置 → 关于 → 设置引导”重新打开；也可以在“设置 → 重置...”中按页重置设置。</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>

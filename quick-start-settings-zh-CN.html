@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置与主题 — Koine</title>
+<meta name="description" content="设置各页面包含什么，以及主题如何分层。">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="quick-start-settings.html">
+<link rel="alternate" hreflang="zh-CN" href="quick-start-settings-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="quick-start-settings.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+  <nav aria-label="导航">
+    <span class="languages"><a href="quick-start-settings.html" lang="en">English</a><span aria-hidden="true"> / </span><span lang="zh-CN" aria-current="page">简体中文</span></span>
+    <a href="whats-new-zh-CN.html">最新功能</a>
+    <a href="quick-start-zh-CN.html" aria-current="page">快速上手</a>
+    <a href="index.html#features">特性</a>
+    <a href="index.html#themes">主题</a>
+    <a href="index.html#plugins">插件</a>
+    <a href="index.html#get-koine">获取 Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="GitHub 上的 Koine" title="GitHub 上的 Koine">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="外观" title="外观" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>跟随系统</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>浅色</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>深色</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">QUICK START</p>
+    <h1>设置与主题</h1>
+    <p class="page-lede">设置各页面包含什么，以及主题如何分层。</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="quick-start-zh-CN.html">&larr; 快速上手</a></p>
+    <section class="details" id="s1">
+      <h2>设置页面</h2>
+      <ul>
+        <li><strong>通用</strong>：界面语言、启动行为（打开空白或上次文件）、更新通道</li>
+        <li><strong>外观</strong>：主题（系统/浅色/深色）、界面风格与“管理主题...”、强调色、界面字体与字号</li>
+        <li><strong>编辑器</strong>：代码字体、字号、光标宽度、行高、制表符宽度、自动换行、行号、高亮当前行、文档主题与颜色覆盖</li>
+        <li><strong>预览</strong>：PDF、HTML 与文本预览的缩放与背景</li>
+        <li><strong>构建</strong>：保存时自动构建、超时、日志显示行为与逐插件覆盖</li>
+        <li><strong>键盘</strong>：可搜索的快捷键参考</li>
+        <li><strong>网络</strong>：用于应用更新与插件下载的代理规则（前缀或 <code>/pattern/flags</code> => 替换；改写后的 URL 必须保持 HTTPS 或回环 HTTP）</li>
+        <li><strong>更新</strong>：当前版本、通道与更新操作</li>
+        <li><strong>插件</strong>：已安装、更新、信任标签页与逐插件设置</li>
+        <li><strong>开发者</strong>：启用后可选开启 Developer Bridge</li>
+        <li><strong>关于</strong>：版本、致谢、许可证与设置引导</li>
+      </ul>
+    </section>
+
+    <section class="details" id="s2">
+      <h2>主题</h2>
+      <p>外观分为界面主题与文档主题两条轴线。界面风格是 <code>.kns</code> 主题包，<code>manifest.toml</code> 中声明 <code>kind = interface</code>；文档主题声明 <code>kind = document</code>。在“外观”中使用“管理主题...”可以导入 <code>.kns</code> 主题包、打开主题文件夹或移除主题。内置 Koine 与 Carbon 界面主题，LaTeX Code 文档主题。</p>
+    </section>
+
+    <section class="details" id="s3">
+      <h2>重置</h2>
+      <p>设置底部的“重置...”菜单可以重置当前页或全部设置。插件设置与已安装插件在“插件”页面单独管理。</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-settings.png" width="1280" height="820" alt="外观设置：界面主题与风格、强调色和界面字体">
+          <figcaption>“设置 → 外观”。</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-settings-editor.png" width="1280" height="820" alt="编辑器代码字体、显示选项与文档主题设置">
+          <figcaption>“设置 → 编辑器”。</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine · <a href="https://github.com/koine-editor/koine">GitHub</a> · <a href="https://github.com/koine-editor/koine-plugins">插件</a> · <a href="https://github.com/koine-editor/koine-themes">主题</a></p>
+  <p>使用 Computer Modern Unicode 排版。基于 BSD-2-Clause 的自由开源软件。</p>
+</footer>
+</body>
+</html>
