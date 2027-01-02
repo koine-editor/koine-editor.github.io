@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+What's new in 0.3.1-unstable &mdash; Koine
+<meta name="description" content="Koine 0.3.1-unstable: safer AI change application, in-editor change preview, external file change banner and interface polish.">
+<link rel="icon" href="assets/img/koine-icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="whats-new-0.3.1-unstable.html">
+<link rel="alternate" hreflang="zh-CN" href="whats-new-0.3.1-unstable-zh-CN.html">
+<link rel="alternate" hreflang="x-default" href="whats-new-0.3.1-unstable.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>
+(() => {
+  try {
+    const choice = localStorage.getItem("koine-theme");
+    const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = choice === "light" ? "light" : choice === "dark" ? "dark" : dark ? "dark" : "light";
+  } catch (_) {}
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Navigation">
+    <span class="languages"><span lang="en" aria-current="page">English</span><span aria-hidden="true"> / </span><a href="whats-new-0.3.1-unstable-zh-CN.html" lang="zh-CN">&#31616;&#20307;&#20013;&#25991;</a></span>
+    <a href="whats-new.html">What's New</a>
+    <a href="quick-start.html">Quick Start</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#themes">Themes</a>
+    <a href="index.html#plugins">Plugins</a>
+    <a href="index.html#get-koine">Get Koine</a>
+    <a class="github-link" href="https://github.com/koine-editor/koine" aria-label="Koine on GitHub" title="Koine on GitHub">
+      <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>
+    </a>
+    <div class="theme-switcher">
+      <button type="button" class="theme-toggle" aria-label="Appearance" title="Appearance" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+      </button>
+      <div class="theme-menu" role="menu" hidden>
+        <button type="button" role="menuitemradio" data-theme-choice="system" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>System</button>
+        <button type="button" role="menuitemradio" data-theme-choice="light" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Light</button>
+        <button type="button" role="menuitemradio" data-theme-choice="dark" aria-checked="false"><span class="theme-check" aria-hidden="true"></span>Dark</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">WHAT'S NEW IN 0.3.1-UNSTABLE</p>
+    <h1>What's new in 0.3.1-unstable</h1>
+    <p class="page-lede">Safer AI change application, in-editor change preview, external file change handling, and interface polish.</p>
+  </div>
+  <div class="content whats-new">
+    <p class="release-back"><a href="whats-new.html">&larr; All versions</a></p>
+    <section class="details" id="ai">
+      <h2>Safer AI edits and in-editor preview</h2>
+      <p>The AI Assistant now handles blank lines, CRLF files and whitespace differences when applying proposed patches, and the prompt requires every removed or added line to start with <code>-</code> or <code>+</code>. The document stays untouched when a patch cannot be applied.</p>
+      <p>Pending changes can be reviewed directly in the editor area with the new <strong>Preview in editor</strong> button: switch between Changes and Result, then apply or discard without leaving the document. This is powered by plugin API v1.4 and the new generic <code>koine.ui.review_diff</code> call, with official plugins updated to API v1.4 and AI Assistant 0.1.4 published.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-editor-preview.png" width="1440" height="900" alt="AI change preview overlay in the editor area with Changes and Result tabs and Apply and Discard buttons">
+          <figcaption>Preview pending AI changes directly in the editor area before applying them.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-editor-preview-result.png" width="1440" height="900" alt="Result view of the in-editor AI change preview">
+          <figcaption>Switch between the line diff and the complete proposed result.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="disk">
+      <h2>External file changes are visible</h2>
+      <p>Opened documents are watched for changes on disk. When a file changes externally, an inline banner appears at the top of the editor with Reload, View differences, Ignore and, when the buffer has unsaved edits, Save over disk. The conflict state adds a clear unsaved-changes warning, and View differences shows a line diff between disk and editor in the editor area.</p>
+      <div class="gallery">
+        <figure>
+          <img src="assets/img/koine-disk-banner.png" width="1440" height="900" alt="Inline banner reporting that the file changed on disk with unsaved local changes">
+          <figcaption>The external change banner with conflict warning and inline actions.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/koine-disk-diff.png" width="1440" height="900" alt="Disk and editor differences shown in the editor area">
+          <figcaption>Compare the disk version with the current editor buffer without leaving the editor.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="details" id="polish">
+      <h2>Selection, settings and writing polish</h2>
+      <p>The active-line highlight is hidden while text is selected, so selection on the cursor line stays visible. Theme and document-theme management menus now open below their buttons without clipping, onboarding plugin catalogs are cached for offline re-opens, hardcoded corners follow theme radius tokens, selected table grid cells stay blue on hover, build logs follow the newest line, and interface text is non-selectable by default with an opt-in switch in Developer settings.</p>
+      <figure>
+        <img src="assets/img/koine-selection-highlight.png" width="1440" height="900" alt="Multi-line selection including the cursor line with visible selection highlight">
+        <figcaption>Selections remain visible across the active line.</figcaption>
+      </figure>
+    </section>
+
+    <section class="details" id="release">
+      <h2>Get 0.3.1-unstable</h2>
+      <p>The release is available on <a href="https://github.com/koine-editor/koine/releases/tag/v0.3.1-unstable">GitHub Releases</a> for Linux, Windows and macOS, with <code>latest.json</code> and <code>SHA256SUMS.txt</code>. See the <a href="https://github.com/koine-editor/koine/blob/v0.3.1-unstable/release-notes/v0.3.1-unstable.md">release notes</a> for details.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Koine &middot; <a href="https://github.com/koine-editor/koine">GitHub</a> &middot; <a href="https://github.com/koine-editor/koine-plugins">Plugins</a> &middot; <a href="https://github.com/koine-editor/koine-themes">Themes</a></p>
+  <p>Set in Computer Modern Unicode. Free and open source under BSD-2-Clause.</p>
+</footer>
+</body>
+</html>
